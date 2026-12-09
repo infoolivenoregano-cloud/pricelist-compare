@@ -53,7 +53,7 @@ const SUBSYSTEMS = [
     color: '#2563eb',
     bg: 'rgba(37,99,235,0.08)',
     description:
-      'A shared invoice and pricing database giving every enrolled subscriber real-time benchmark data — what other operators are paying for common ingredients, from which vendors, at what volume. Fully anonymized at the individual restaurant level.',
+      'A shared invoice and pricing database giving every enrolled subscriber real-time benchmark data: what other operators are paying for common ingredients, from which vendors, at what volume. Fully anonymized at the individual restaurant level.',
     bullets: [
       'Community avg, median, min, max per product',
       'Reciprocity-gated: contribute invoices to unlock benchmarks',
@@ -88,7 +88,7 @@ const SUBSYSTEMS = [
       'Post types: General, Vendor Alert, Price Share, Group Buy Proposal',
       'Vendor directory with 4-dimension ratings',
       'Direct messaging between member restaurants',
-      'Anonymized by default — opt-in to show your name',
+      'Anonymized by default. Opt in to show your name.',
     ],
   },
 ]
@@ -160,7 +160,7 @@ export default function TheTable() {
           </p>
           <p className="text-sm max-w-xl leading-relaxed mb-8" style={{ color: 'rgba(147,197,253,0.65)' }}>
             The Table gives restaurant operators access to community price benchmarks, group buying power,
-            and a shared intelligence feed — three tools no standalone platform currently combines.
+            and a shared intelligence feed: three tools no standalone platform currently combines.
             Sold as a premium tier above core Food Cost Intelligence.
           </p>
 
@@ -258,7 +258,7 @@ export default function TheTable() {
                 className="mt-auto w-full py-3 rounded-xl font-bold text-sm transition-all"
                 style={{ background: tier.color, color: '#fff' }}
               >
-                Join The Table — {tier.name}
+                Join The Table: {tier.name}
               </button>
             </div>
           ))}
@@ -277,7 +277,7 @@ export default function TheTable() {
           <div className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">How the Reciprocity Gate works</div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 text-sm">
             {[
-              { step: '01', title: 'Upload your invoices', desc: 'Submit your real invoices for any ingredient you purchase. Your data is anonymized — no one sees your raw invoice.' },
+              { step: '01', title: 'Upload your invoices', desc: 'Submit your real invoices for any ingredient you purchase. Your data is anonymized, so no one sees your raw invoice.' },
               { step: '02', title: 'Unlock community benchmarks', desc: 'For every ingredient you contribute, you unlock the community price benchmark: average, median, min, max, and top 3 cheapest vendors.' },
               { step: '03', title: 'Stay current to stay unlocked', desc: 'Benchmarks require a contribution within the trailing 30 days. New members get a 14-day grace period to upload their first invoices.' },
             ].map(item => (

@@ -18,7 +18,7 @@ function foodCostBg(pct: number) {
 }
 
 function ChangeChip({ pct }: { pct?: number }) {
-  if (pct == null) return <span className="text-gray-300 text-[11px]">—</span>
+  if (pct == null) return <span className="text-gray-300 text-[11px]">-</span>
   if (Math.abs(pct) < 0.1) return <span className="text-gray-400 text-[11px]">±0%</span>
   if (pct > 0) return (
     <span className="inline-flex items-center gap-0.5 text-red-500 text-[11px] font-medium">
@@ -103,7 +103,7 @@ export default function Compare() {
     if (!entries.length) return null
     const bestId = Number(entries[0][0])
     const distrib = data.distributors.find(d => d.id === bestId)
-    return { name: distrib?.name || '—', count: Number(entries[0][1]), color: distrib?.color }
+    return { name: distrib?.name || '-', count: Number(entries[0][1]), color: distrib?.color }
   }, [data])
 
   const selectedCount = Object.keys(selected).length
@@ -125,7 +125,7 @@ export default function Compare() {
 
   function handleBuildOrder() {
     if (!data || selectedCount === 0) return
-    setOrderName(`Order — ${data.week_date}`)
+    setOrderName(`Order: ${data.week_date}`)
     setShowOrderModal(true)
   }
 
@@ -221,11 +221,11 @@ export default function Compare() {
             <span className="font-medium text-gray-900 text-sm">{item.canonical_name}</span>
           </div>
         </td>
-        <td className="px-4 py-3 text-[11px] text-gray-400">{item.category || '—'}</td>
+        <td className="px-4 py-3 text-[11px] text-gray-400">{item.category || '-'}</td>
         {data!.distributors.map(d => {
           const entry: PriceEntry | undefined = item.prices[d.id]
           const isBest = d.id === item.best_distributor_id
-          if (!entry) return <td key={d.id} className="px-4 py-3 text-center text-gray-200 text-sm">—</td>
+          if (!entry) return <td key={d.id} className="px-4 py-3 text-center text-gray-200 text-sm">-</td>
           return (
             <td key={d.id} className={`px-4 py-3 text-center ${isBest ? 'bg-blue-50' : ''}`}>
               <div className={`font-semibold text-sm ${isBest ? 'text-blue-700' : 'text-gray-800'}`}>{fmt(entry.price)}</div>
@@ -235,13 +235,13 @@ export default function Compare() {
           )
         })}
         <td className="px-4 py-3 text-center">
-          {bestPrice !== undefined ? <span className="font-bold text-blue-700 text-sm">{fmt(bestPrice)}</span> : <span className="text-gray-200">—</span>}
+          {bestPrice !== undefined ? <span className="font-bold text-blue-700 text-sm">{fmt(bestPrice)}</span> : <span className="text-gray-200">-</span>}
         </td>
         <td className="px-4 py-3 text-center text-gray-500 text-sm">
-          {item.menu_price ? fmt(item.menu_price) : <span className="text-gray-200">—</span>}
+          {item.menu_price ? fmt(item.menu_price) : <span className="text-gray-200">-</span>}
         </td>
         <td className="px-4 py-3 text-center">
-          {foodCostPct !== null ? <span className={`text-sm ${foodCostColor(foodCostPct)}`}>{foodCostPct.toFixed(0)}%</span> : <span className="text-gray-200">—</span>}
+          {foodCostPct !== null ? <span className={`text-sm ${foodCostColor(foodCostPct)}`}>{foodCostPct.toFixed(0)}%</span> : <span className="text-gray-200">-</span>}
         </td>
       </tr>
     )
@@ -437,7 +437,7 @@ export default function Compare() {
                     return (
                       <tr key={item.canonical_id} className="border-b border-gray-50 hover:bg-gray-50/70 transition-colors">
                         <td className="px-4 py-3 font-medium text-gray-900 text-sm">{item.canonical_name}</td>
-                        <td className="px-4 py-3 text-[11px] text-gray-400">{item.category || '—'}</td>
+                        <td className="px-4 py-3 text-[11px] text-gray-400">{item.category || '-'}</td>
 
                         {data.distributors.map(d => {
                           const entry: PriceEntry | undefined = item.prices[d.id]
@@ -449,12 +449,12 @@ export default function Compare() {
                               <td key={`${item.canonical_id}-${d.id}-price`} className={`px-3 py-3 text-center border-l border-gray-100 ${isBest ? 'bg-blue-50' : ''}`}>
                                 {entry
                                   ? <span className={`font-semibold text-sm ${isBest ? 'text-blue-700' : 'text-gray-800'}`}>{fmt(entry.price)}</span>
-                                  : <span className="text-gray-200">—</span>}
+                                  : <span className="text-gray-200">-</span>}
                               </td>
                               <td key={`${item.canonical_id}-${d.id}-fc`} className={`px-3 py-3 text-center ${isBest ? 'bg-blue-50' : ''}`}>
                                 {fc !== null
                                   ? <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${foodCostBg(fc)}`}>{fc.toFixed(0)}%</span>
-                                  : <span className="text-gray-200 text-xs">—</span>}
+                                  : <span className="text-gray-200 text-xs">-</span>}
                               </td>
                             </>
                           )
@@ -470,7 +470,7 @@ export default function Compare() {
                               <span className="text-[11px] font-semibold text-blue-700">{bestDist.name}</span>
                               <span className="text-[11px] text-blue-500">{fmt(bestPrice)}</span>
                             </div>
-                          ) : <span className="text-gray-200">—</span>}
+                          ) : <span className="text-gray-200">-</span>}
                         </td>
                       </tr>
                     )
@@ -491,7 +491,7 @@ export default function Compare() {
             <p className="text-xs text-gray-400 mb-5">{selectedCount} items will be grouped by cheapest supplier.</p>
             <div className="mb-5">
               <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-1.5">Order name (optional)</label>
-              <input className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-gray-400" value={orderName} onChange={e => setOrderName(e.target.value)} placeholder={`Order — ${data.week_date}`} />
+              <input className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-gray-400" value={orderName} onChange={e => setOrderName(e.target.value)} placeholder={`Order: ${data.week_date}`} />
             </div>
             <div className="flex gap-3">
               <button className="flex-1 px-4 py-2.5 border border-gray-200 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors" onClick={() => setShowOrderModal(false)}>Cancel</button>

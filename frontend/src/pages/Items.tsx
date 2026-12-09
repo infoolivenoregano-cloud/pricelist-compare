@@ -159,8 +159,8 @@ export default function Items() {
                     ) : (
                       <>
                         <td className="px-4 py-2.5 font-medium">{item.name}</td>
-                        <td className="px-4 py-2.5 text-gray-500">{item.category || '—'}</td>
-                        <td className="px-4 py-2.5 text-right text-gray-700">{item.menu_price ? fmt(item.menu_price) : '—'}</td>
+                        <td className="px-4 py-2.5 text-gray-500">{item.category || '-'}</td>
+                        <td className="px-4 py-2.5 text-right text-gray-700">{item.menu_price ? fmt(item.menu_price) : '-'}</td>
                         <td className="px-4 py-2.5 text-center">
                           <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${item.linked_count > 0 ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-500'}`}>
                             {item.linked_count}

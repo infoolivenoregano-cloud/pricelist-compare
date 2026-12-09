@@ -1,5 +1,5 @@
 // ============================================================
-// GINSBERG'S CATALOG SCRAPER — Olive & Oregano
+// GINSBERG'S CATALOG SCRAPER: Olive & Oregano
 // ============================================================
 // HOW TO USE:
 //   1. Open https://ginsbergsfoods.pepr.app/ in your browser
@@ -71,7 +71,7 @@
     return origXHR.apply(this, [method, url, ...rest]);
   };
 
-  // DOM scraper fallback — reads visible cards on the page
+  // DOM scraper fallback. Reads visible cards on the page.
   window._scrapeDom = function () {
     const results = [];
     // Try common price/name patterns in the DOM
@@ -97,7 +97,7 @@
 
     // Fall back to DOM scraping if API capture got nothing
     if (items.length === 0) {
-      console.log('No API data captured — trying DOM scrape...');
+      console.log('No API data captured, trying DOM scrape...');
       items = window._scrapeDom();
     }
 
@@ -106,7 +106,7 @@
       return;
     }
 
-    // Normalize fields — Pepr uses various field names
+    // Normalize fields: Pepr uses various field names
     const fieldGuess = (item, ...keys) => {
       for (const k of keys) {
         if (item[k] !== undefined && item[k] !== null && item[k] !== '') return String(item[k]);

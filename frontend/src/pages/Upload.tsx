@@ -117,7 +117,7 @@ export default function Upload() {
           value={(mapping[field] as string) || ''}
           onChange={e => setMapping(m => ({ ...m, [field]: e.target.value || undefined }))}
         >
-          <option value="">— skip —</option>
+          <option value="">(skip)</option>
           {colOpts.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
       </div>
@@ -205,7 +205,7 @@ export default function Upload() {
             <section>
               <h2 className="font-semibold text-gray-800 mb-1">3. Map Columns</h2>
               <p className="text-sm text-gray-500 mb-4">
-                {preview.existing_mapping ? 'Saved mapping loaded — verify or adjust.' : 'Tell us which columns contain which data.'}
+                {preview.existing_mapping ? 'Saved mapping loaded. Verify or adjust.' : 'Tell us which columns contain which data.'}
               </p>
 
               {preview.sheets.length > 1 && (

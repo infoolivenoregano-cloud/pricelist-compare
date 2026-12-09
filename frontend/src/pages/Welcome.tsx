@@ -273,7 +273,7 @@ export default function Welcome() {
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* Nav pills — hidden on small mobile */}
+          {/* Nav pills: hidden on small mobile */}
           <div
             className="hidden sm:flex items-center gap-0.5 rounded-full px-1.5 py-1"
             style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}
@@ -362,7 +362,7 @@ export default function Welcome() {
                 <p className="text-xs mt-1" style={{ color: 'rgba(147,197,253,0.5)' }}>
                   {modal === 'login'
                     ? 'Sign in to your Olive & Oregano account'
-                    : 'Join the 1LT platform — free to start'}
+                    : 'Join the 1LT platform: free to start'}
                 </p>
               </div>
               <button onClick={() => setModal(null)} className="transition-colors mt-1" style={{ color: 'rgba(147,197,253,0.4)' }}>
@@ -502,7 +502,7 @@ export default function Welcome() {
         </div>
       )}
 
-      {/* ── Hero — LEFT aligned ── */}
+      {/* Hero: LEFT aligned */}
       <div
         className="relative z-10 flex flex-col justify-center h-full px-6 sm:px-16 pb-32 sm:pb-44"
         style={{ maxWidth: '100%', width: '100%' }}
@@ -530,7 +530,7 @@ export default function Welcome() {
 
           <p className="text-sm leading-relaxed mb-8 sm:mb-10 max-w-xs sm:max-w-sm"
             style={{ color: 'rgba(147,197,253,0.38)' }}>
-            Upload distributor pricelists every Sunday. Instantly see who's cheapest — by item, by category, week over week.
+            Upload distributor pricelists every Sunday. Instantly see who's cheapest, by item, by category, week over week.
           </p>
 
           {/* CTAs */}
@@ -574,7 +574,7 @@ export default function Welcome() {
             borderTop: '1px solid rgba(96,165,250,0.14)',
           }}
         >
-          {/* LIVE badge — fixed left */}
+          {/* LIVE badge: fixed left */}
           <div
             className="absolute left-0 top-0 bottom-0 z-10 flex items-center gap-2 px-4"
             style={{

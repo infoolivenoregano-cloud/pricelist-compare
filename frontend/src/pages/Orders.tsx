@@ -40,7 +40,7 @@ export default function Orders() {
 
   return (
     <div className="flex flex-col sm:flex-row h-full">
-      {/* Order list — full width on mobile, fixed sidebar on sm+ */}
+      {/* Order list: full width on mobile, fixed sidebar on sm+ */}
       <div className={`sm:w-72 border-b sm:border-b-0 sm:border-r border-gray-200 bg-white flex flex-col shrink-0 ${selectedId ? 'hidden sm:flex' : 'flex'}`}>
         <div className="px-4 py-4 border-b border-gray-100">
           <h1 className="font-bold text-gray-900">Order Lists</h1>
@@ -70,7 +70,7 @@ export default function Orders() {
         </div>
       </div>
 
-      {/* Detail — full screen on mobile when order selected */}
+      {/* Detail: full screen on mobile when order selected */}
       <div className={`flex-1 overflow-auto ${selectedId ? 'block' : 'hidden sm:block'}`}>
         {!selectedId && (
           <div className="flex items-center justify-center h-full text-gray-400">
@@ -173,8 +173,8 @@ function OrderDetail({ session, onDelete, onUpdateQty, onRemoveLine }: {
                   {group.lines.map(line => (
                     <tr key={line.id} className="border-t border-gray-100 hover:bg-gray-50">
                       <td className="px-4 py-2.5 font-medium text-gray-900">{line.item_name}</td>
-                      <td className="px-4 py-2.5 text-gray-400 text-xs">{line.item_sku || '—'}</td>
-                      <td className="px-4 py-2.5 text-gray-500 text-xs">{line.item_pack_size || '—'}</td>
+                      <td className="px-4 py-2.5 text-gray-400 text-xs">{line.item_sku || '-'}</td>
+                      <td className="px-4 py-2.5 text-gray-500 text-xs">{line.item_pack_size || '-'}</td>
                       <td className="px-4 py-2.5 text-right font-medium">{fmt(line.price)}</td>
                       <td className="px-4 py-2.5 text-center">
                         <input

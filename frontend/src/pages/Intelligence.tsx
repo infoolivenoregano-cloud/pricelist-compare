@@ -89,7 +89,7 @@ export default function Intelligence() {
             <p className="text-xs text-gray-500">Distributor comparison · price forensics · margin protection</p>
           </div>
           <div className="ml-auto text-xs text-gray-400">
-            Week of {compare?.week_date || '—'} · {stats?.total || 0} items tracked
+            Week of {compare?.week_date || '-'} · {stats?.total || 0} items tracked
           </div>
         </div>
         <div className="flex gap-1 mt-4">
@@ -199,7 +199,7 @@ function OverviewTab({ stats, compare, uploads }: { stats: any; compare: any; up
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: u.distributor_color }} />
                 <span className="font-medium">{u.distributor_name}</span>
-                <span className="text-gray-400">— {u.filename}</span>
+                <span className="text-gray-400">: {u.filename}</span>
               </div>
               <div className="flex items-center gap-4 text-gray-400">
                 <span>{u.item_count} items</span>
@@ -244,7 +244,7 @@ function SpikesTab({ items, distributors }: { items: CompareItem[]; distributors
             <div className="font-bold text-red-800">
               {spikes.filter(s => (s.change_pct ?? 0) > 10).length} items spiked over 10% this week
             </div>
-            <div className="text-sm text-red-600">Review before placing orders — consider substitutes or portion adjustments.</div>
+            <div className="text-sm text-red-600">Review before placing orders. Consider substitutes or portion adjustments.</div>
           </div>
         </div>
       )}
@@ -279,7 +279,7 @@ function SpikesTab({ items, distributors }: { items: CompareItem[]; distributors
                     )}
                   </td>
                   <td className="px-4 py-2.5 text-right text-red-700 font-bold">{fmt(s.price)}</td>
-                  <td className="px-4 py-2.5 text-right text-gray-400">{s.prev_price ? fmt(s.prev_price) : '—'}</td>
+                  <td className="px-4 py-2.5 text-right text-gray-400">{s.prev_price ? fmt(s.prev_price) : '-'}</td>
                   <td className="px-4 py-2.5 text-right">
                     <span className={`text-xs font-bold px-1.5 py-0.5 rounded ${(s.change_pct ?? 0) > 10 ? 'bg-red-100 text-red-700' : 'bg-orange-100 text-orange-700'}`}>
                       +{s.change_pct?.toFixed(1)}%
@@ -323,7 +323,7 @@ function SpikesTab({ items, distributors }: { items: CompareItem[]; distributors
                     )}
                   </td>
                   <td className="px-4 py-2.5 text-right text-emerald-700 font-bold">{fmt(s.price)}</td>
-                  <td className="px-4 py-2.5 text-right text-gray-400">{s.prev_price ? fmt(s.prev_price) : '—'}</td>
+                  <td className="px-4 py-2.5 text-right text-gray-400">{s.prev_price ? fmt(s.prev_price) : '-'}</td>
                   <td className="px-4 py-2.5 text-right">
                     <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">
                       {s.change_pct?.toFixed(1)}%
@@ -480,11 +480,11 @@ function ForensicsTab({ items, distributors, uploads }: { items: CompareItem[]; 
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-500">Avg Price</span>
-                <span className="font-medium">{avgPrice > 0 ? fmt(avgPrice) : '—'}</span>
+                <span className="font-medium">{avgPrice > 0 ? fmt(avgPrice) : '-'}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-500">Win Rate</span>
-                <span className="font-bold">{itemCount > 0 ? `${Math.round(cheapestCount / itemCount * 100)}%` : '—'}</span>
+                <span className="font-bold">{itemCount > 0 ? `${Math.round(cheapestCount / itemCount * 100)}%` : '-'}</span>
               </div>
             </div>
           </div>
@@ -532,7 +532,7 @@ function ForensicsTab({ items, distributors, uploads }: { items: CompareItem[]; 
               </tr>
             ))}
             {anomalies.length === 0 && (
-              <tr><td colSpan={6} className="px-5 py-8 text-center text-gray-400">No significant overcharges detected — pricing looks competitive across distributors.</td></tr>
+              <tr><td colSpan={6} className="px-5 py-8 text-center text-gray-400">No significant overcharges detected. Pricing looks competitive across distributors.</td></tr>
             )}
           </tbody>
         </table>

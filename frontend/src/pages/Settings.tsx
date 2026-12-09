@@ -108,7 +108,7 @@ export default function Settings() {
                             {d.has_mapping ? 'Saved' : 'None'}
                           </span>
                         </td>
-                        <td className="px-4 py-2 text-center text-gray-500 text-xs">{d.latest_upload || '—'}</td>
+                        <td className="px-4 py-2 text-center text-gray-500 text-xs">{d.latest_upload || '-'}</td>
                         <td className="px-4 py-2">
                           <div className="flex gap-1 justify-end">
                             <button onClick={() => updateMutation.mutate({ id: d.id, data: editData })} className="p-1 text-green-700 hover:bg-green-50 rounded"><Check size={14} /></button>
@@ -124,13 +124,13 @@ export default function Settings() {
                             <span className="font-medium">{d.name}</span>
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-gray-500">{d.contact_email || '—'}</td>
+                        <td className="px-4 py-3 text-gray-500">{d.contact_email || '-'}</td>
                         <td className="px-4 py-3 text-center">
                           <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${d.has_mapping ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
                             {d.has_mapping ? 'Saved' : 'None'}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-center text-gray-500 text-xs">{d.latest_upload || '—'}</td>
+                        <td className="px-4 py-3 text-center text-gray-500 text-xs">{d.latest_upload || '-'}</td>
                         <td className="px-4 py-3">
                           <div className="flex gap-1 justify-end">
                             <button onClick={() => { setEditId(d.id); setEditData({}) }} className="p-1 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded"><Pencil size={13} /></button>
